@@ -17,9 +17,63 @@ export function Tree(array) {
     rootNode.right = rightNode;
     return rootNode;
   };
+
   let root = buildTree(sortedArray);
+
+  const includes = (value) => {
+    let currentNode = root;
+    while (currentNode !== null) {
+      if (value === currentNode.data) {
+        return true;
+      } else if (value < currentNode.data) {
+        currentNode = currentNode.left;
+      } else currentNode = currentNode.right;
+    }
+    return false;
+  };
+
+  const insert = (value) => {
+    let currentNode = root;
+    while (currentNode !== null) {
+      if (value === currentNode.data) {
+        return;
+      } else if (value < currentNode.data) {
+        if (currentNode.left === null) {
+        currentNode.left = Node(value);
+        return;
+      } 
+       currentNode = currentNode.left;
+      } else if (value > currentNode.data) {
+        if (currentNode.right === null) {
+        currentNode.right = Node(value);
+        return;
+      }
+      currentNode = currentNode.right;
+      } 
+    }
+  };
+
+  const deleteItem = (value) => {
+let currentNode = root;
+let parentNode;
+while(currentNode !== null){
+  if(value === currentNode.data && currentNode.left === null && currentNode.right === null){
+  
+  }
+if(value < currentNode.data){
+  parentNode = currentNode
+  currentNode = currentNode.left
+}
+else if(value > currentNode.data){
+  parentNode = currentNode
+  currentNode = currentNode.right
+}
+  }
+  }
   return {
     root,
+    includes,
+    insert,
+    deleteItem
   };
 }
-console.log(Tree([1,2,3,4,5,6,7]))
