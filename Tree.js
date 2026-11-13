@@ -39,41 +39,85 @@ export function Tree(array) {
         return;
       } else if (value < currentNode.data) {
         if (currentNode.left === null) {
-        currentNode.left = Node(value);
-        return;
-      } 
-       currentNode = currentNode.left;
+          currentNode.left = Node(value);
+          return;
+        }
+        currentNode = currentNode.left;
       } else if (value > currentNode.data) {
         if (currentNode.right === null) {
-        currentNode.right = Node(value);
-        return;
+          currentNode.right = Node(value);
+          return;
+        }
+        currentNode = currentNode.right;
       }
-      currentNode = currentNode.right;
-      } 
     }
   };
 
   const deleteItem = (value) => {
-let currentNode = root;
-let parentNode;
-while(currentNode !== null){
-  if(value === currentNode.data && currentNode.left === null && currentNode.right === null){
-  
-  }
-if(value < currentNode.data){
-  parentNode = currentNode
-  currentNode = currentNode.left
-}
-else if(value > currentNode.data){
-  parentNode = currentNode
-  currentNode = currentNode.right
-}
-  }
-  }
+    let currentNode = root;
+    let parentNode;
+    while (currentNode !== null) {
+      if (
+        value === currentNode.data &&
+        currentNode.left === null &&
+        currentNode.right === null
+      ) {
+        if (parentNode === undefined) {
+          root = null;
+        } else if (parentNode.left === currentNode) {
+          parentNode.left = null;
+        } else parentNode.right = null;
+        return;
+      }
+      if (
+        value === currentNode.data &&
+        ((currentNode.left === null && currentNode.right !== null) ||
+          (currentNode.left !== null && currentNode.right === null))
+      ) {
+        if (parentNode === undefined) {
+          if (currentNode.left !== null) {
+            root = currentNode.left;
+          } else root = currentNode.right;
+          return;
+        } else if (parentNode.left === currentNode) {
+          if (currentNode.left === null && currentNode.right !== null) {
+            parentNode.left = currentNode.right;
+          } else parentNode.left = currentNode.left;
+          return;
+        } else if (parentNode.right === currentNode) {
+          if (currentNode.left === null && currentNode.right !== null) {
+            parentNode.right = currentNode.right;
+          } else parentNode.right = currentNode.left;
+          return;
+        }
+      }
+      if(value === currentNode.data && currentNode.left !== null && currentNode.right !== null){
+        let successorNode = currentNode.right
+        let nodeParent = currentNode
+        while(successorNode.left !== null){
+          nodeParent = successorNode
+          successorNode = successorNode.left
+        }
+        currentNode.data = successorNode.data
+       if(successorNode.right !== null){
+nodeParent.left = successorNode.right
+       }
+       else nodeParent.left = null
+
+      }
+      if (value < currentNode.data) {
+        parentNode = currentNode;
+        currentNode = currentNode.left;
+      } else if (value > currentNode.data) {
+        parentNode = currentNode;
+        currentNode = currentNode.right;
+      }
+    }
+  };
   return {
     root,
     includes,
     insert,
-    deleteItem
+    deleteItem,
   };
 }
