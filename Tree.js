@@ -91,19 +91,23 @@ export function Tree(array) {
           return;
         }
       }
-      if(value === currentNode.data && currentNode.left !== null && currentNode.right !== null){
-        let successorNode = currentNode.right
-        let nodeParent = currentNode
-        while(successorNode.left !== null){
-          nodeParent = successorNode
-          successorNode = successorNode.left
+      if (
+        value === currentNode.data &&
+        currentNode.left !== null &&
+        currentNode.right !== null
+      ) {
+        let successorNode = currentNode.right;
+        let nodeParent = currentNode;
+        while (successorNode.left !== null) {
+          nodeParent = successorNode;
+          successorNode = successorNode.left;
         }
-        currentNode.data = successorNode.data
-       if(successorNode.right !== null){
-nodeParent.left = successorNode.right
-       }
-       else nodeParent.left = null
-
+        currentNode.data = successorNode.data;
+        if (nodeParent === currentNode) {
+          currentNode.right = successorNode.right;
+          return;
+        } else nodeParent.left = successorNode.right;
+        return;
       }
       if (value < currentNode.data) {
         parentNode = currentNode;
@@ -114,10 +118,30 @@ nodeParent.left = successorNode.right
       }
     }
   };
+const levelOrderForEach = (callback) => {
+if(callback === undefined){
+      throw new Error("Callback is needed!")
+}
+let queue = []
+queue.push(root)
+let currentNode 
+while(queue.length !== 0){
+currentNode = queue.shift()
+callback(currentNode.data)
+if(currentNode.left !== null){
+ queue.push(currentNode.left)
+}
+if(currentNode.right !== null){
+ queue.push(currentNode.right)
+}
+}
+
+}
   return {
     root,
     includes,
     insert,
     deleteItem,
+    levelOrderForEach
   };
 }
