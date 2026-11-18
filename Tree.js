@@ -118,30 +118,53 @@ export function Tree(array) {
       }
     }
   };
-const levelOrderForEach = (callback) => {
-if(callback === undefined){
-      throw new Error("Callback is needed!")
-}
-let queue = []
-queue.push(root)
-let currentNode 
-while(queue.length !== 0){
-currentNode = queue.shift()
-callback(currentNode.data)
-if(currentNode.left !== null){
- queue.push(currentNode.left)
-}
-if(currentNode.right !== null){
- queue.push(currentNode.right)
-}
-}
+  const levelOrderForEach = (callback) => {
+    if (callback === undefined) {
+      throw new Error("Callback is needed!");
+    }
+    let queue = [];
+    queue.push(root);
+    let currentNode;
+    while (queue.length !== 0) {
+      currentNode = queue.shift();
+      callback(currentNode.data);
+      if (currentNode.left !== null) {
+        queue.push(currentNode.left);
+      }
+      if (currentNode.right !== null) {
+        queue.push(currentNode.right);
+      }
+    }
+  };
 
-}
+  const levelOrderForEachRecursion = (callback) => {
+    if (callback === undefined) {
+      throw new Error("Callback is needed!");
+    }
+    let queue = [];
+    if (queue.length === 0) {
+      return;
+    }
+
+    queue.push(root);
+    let currentNode;
+    currentNode = queue.shift();
+    callback(currentNode.data);
+
+    if (currentNode.left !== null) {
+      queue.push(currentNode.left);
+    }
+   if (currentNode.right !== null) {
+      queue.push(currentNode.right);
+    }
+    return levelOrderForEachRecursion(callback);
+  };
   return {
     root,
     includes,
     insert,
     deleteItem,
-    levelOrderForEach
+    levelOrderForEach,
+    levelOrderForEachRecursion,
   };
 }
