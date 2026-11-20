@@ -137,27 +137,59 @@ export function Tree(array) {
     }
   };
 
-  const levelOrderForEachRecursion = (callback) => {
+  const levelOrderForEachRecursion = (callback, queue = [root]) => {
     if (callback === undefined) {
       throw new Error("Callback is needed!");
     }
-    let queue = [];
     if (queue.length === 0) {
       return;
     }
-
-    queue.push(root);
-    let currentNode;
-    currentNode = queue.shift();
+    let currentNode = queue.shift();
     callback(currentNode.data);
-
     if (currentNode.left !== null) {
       queue.push(currentNode.left);
     }
-   if (currentNode.right !== null) {
+    if (currentNode.right !== null) {
       queue.push(currentNode.right);
     }
-    return levelOrderForEachRecursion(callback);
+    levelOrderForEachRecursion(callback, queue);
+  };
+
+  const inOrderForEach = (callback, currentNode = root) => {
+    if (callback === undefined) {
+      throw new Error("Callback is needed!");
+    }
+    if (currentNode === null) {
+      return;
+    }
+    inOrderForEach(callback, currentNode.left);
+    callback(currentNode.data);
+    inOrderForEach(callback, currentNode.right);
+  };
+
+  const preOrderForEach = (callback, currentNode = root) => {
+ if (callback === undefined) {
+      throw new Error("Callback is needed!");
+    }
+    if (currentNode === null) {
+      return;
+    }
+    callback(currentNode.data);
+    preOrderForEach(callback, currentNode.left);
+    preOrderForEach(callback, currentNode.right);
+  };
+
+  const postOrderForEach = (callback, currentNode = root) => {
+ if (callback === undefined) {
+      throw new Error("Callback is needed!");
+    }
+    if (currentNode === null) {
+      return;
+    }
+   
+    postOrderForEach(callback, currentNode.left);
+    postOrderForEach(callback, currentNode.right);
+    callback(currentNode.data);
   };
   return {
     root,
@@ -166,5 +198,8 @@ export function Tree(array) {
     deleteItem,
     levelOrderForEach,
     levelOrderForEachRecursion,
+    inOrderForEach,
+    preOrderForEach,
+    postOrderForEach,
   };
 }
