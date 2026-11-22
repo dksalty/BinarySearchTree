@@ -168,7 +168,7 @@ export function Tree(array) {
   };
 
   const preOrderForEach = (callback, currentNode = root) => {
- if (callback === undefined) {
+    if (callback === undefined) {
       throw new Error("Callback is needed!");
     }
     if (currentNode === null) {
@@ -180,17 +180,77 @@ export function Tree(array) {
   };
 
   const postOrderForEach = (callback, currentNode = root) => {
- if (callback === undefined) {
+    if (callback === undefined) {
       throw new Error("Callback is needed!");
     }
     if (currentNode === null) {
       return;
     }
-   
+
     postOrderForEach(callback, currentNode.left);
     postOrderForEach(callback, currentNode.right);
     callback(currentNode.data);
   };
+
+  const height = (value) => {
+    let currentNode = root;
+    let valueNode;
+    while (currentNode !== null) {
+      if (value === currentNode.data) {
+        valueNode = currentNode;
+        break
+      } else if (value < currentNode.data) {
+        currentNode = currentNode.left;
+      } else currentNode = currentNode.right;
+    }
+    if (currentNode === null) {
+      return undefined;
+    }
+    function heightRecursion(valueNode) {
+      if (valueNode === null) {
+        return -1;
+      }
+      const leftHeight = heightRecursion(valueNode.left);
+      const rightHeight = heightRecursion(valueNode.right);
+      const highest = 1 + Math.max(leftHeight, rightHeight);
+      return highest;
+    }
+    return heightRecursion(valueNode);
+  };
+
+  const depth = (value) => {
+     let currentNode = root;
+     let counter = 0;
+    while (currentNode !== null) {
+      if (value === currentNode.data) {
+        
+       break
+      } else if (value < currentNode.data) {
+        currentNode = currentNode.left;
+        counter++
+      } else {currentNode = currentNode.right;
+        counter++}
+    }
+    if (currentNode === null) {
+      return undefined;
+    }
+    return counter
+  } 
+
+  const isBalanced = (currentNode = root) => {
+    if (currentNode === null) {
+        return -1;
+      }
+      const leftHeight = isBalanced(currentNode.left);
+      const rightHeight = isBalanced(currentNode.right);
+      const leftHighest = 1 + leftHeight
+      const rightHighest = 1 + rightHeight
+      if(leftHighest - rightHighest > 1 || rightHighest - leftHighest > 1 ){
+        return false
+      }
+      else return true
+     }
+
   return {
     root,
     includes,
@@ -201,5 +261,8 @@ export function Tree(array) {
     inOrderForEach,
     preOrderForEach,
     postOrderForEach,
+    height,
+    depth,
+    isBalanced
   };
 }

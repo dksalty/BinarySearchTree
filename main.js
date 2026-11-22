@@ -10,3 +10,6 @@ function callbackFunction(element) {
 }
 console.log(finishedTree.postOrderForEach(callbackFunction));
 console.log(array);
+console.log(finishedTree.height(60))
+console.log(finishedTree.depth(60))
+console.log(finishedTree.isBalanced())
