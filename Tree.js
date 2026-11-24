@@ -33,6 +33,10 @@ export function Tree(array) {
   };
 
   const insert = (value) => {
+    if(root === null){
+      root = Node(value)
+      return
+    }
     let currentNode = root;
     while (currentNode !== null) {
       if (value === currentNode.data) {
@@ -198,7 +202,7 @@ export function Tree(array) {
     while (currentNode !== null) {
       if (value === currentNode.data) {
         valueNode = currentNode;
-        break
+        break;
       } else if (value < currentNode.data) {
         currentNode = currentNode.left;
       } else currentNode = currentNode.right;
@@ -219,40 +223,64 @@ export function Tree(array) {
   };
 
   const depth = (value) => {
-     let currentNode = root;
-     let counter = 0;
+    let currentNode = root;
+    let counter = 0;
     while (currentNode !== null) {
       if (value === currentNode.data) {
-        
-       break
+        break;
       } else if (value < currentNode.data) {
         currentNode = currentNode.left;
-        counter++
-      } else {currentNode = currentNode.right;
-        counter++}
+        counter++;
+      } else {
+        currentNode = currentNode.right;
+        counter++;
+      }
     }
     if (currentNode === null) {
       return undefined;
     }
-    return counter
-  } 
+    return counter;
+  };
 
-  const isBalanced = (currentNode = root) => {
-    if (currentNode === null) {
+  const isBalanced = () => {
+    function numberOrFalse(currentNode) {
+      if (currentNode === null) {
         return -1;
       }
-      const leftHeight = isBalanced(currentNode.left);
-      const rightHeight = isBalanced(currentNode.right);
-      const leftHighest = 1 + leftHeight
-      const rightHighest = 1 + rightHeight
-      if(leftHighest - rightHighest > 1 || rightHighest - leftHighest > 1 ){
-        return false
+      const leftHeight = numberOrFalse(currentNode.left);
+      const rightHeight = numberOrFalse(currentNode.right);
+      if (leftHeight === false || rightHeight === false) {
+        return false;
       }
-      else return true
-     }
+      const leftHighest = 1 + leftHeight;
+      const rightHighest = 1 + rightHeight;
+
+      if (leftHighest - rightHighest > 1 || rightHighest - leftHighest > 1) {
+        return false;
+      } else return Math.max(leftHighest, rightHighest);
+    }
+    const returnedValue = numberOrFalse(root);
+    if (typeof returnedValue === "number") {
+      return true;
+    } else return false;
+  };
+
+  const rebalance = () => {
+    if (isBalanced() === true) {
+      return;
+    }
+    let array = [];
+    function callbackFunction(element) {
+      array.push(element);
+    }
+    inOrderForEach(callbackFunction);
+    root = buildTree(array);
+  };
 
   return {
-    root,
+    get root() {
+      return root;
+    },
     includes,
     insert,
     deleteItem,
@@ -263,6 +291,7 @@ export function Tree(array) {
     postOrderForEach,
     height,
     depth,
-    isBalanced
+    isBalanced,
+    rebalance,
   };
 }
