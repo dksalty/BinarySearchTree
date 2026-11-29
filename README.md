@@ -16,7 +16,6 @@ A JavaScript implementation of a Binary Search Tree using factory functions.
 
 - JavaScript
 - Git
-- Webpack (if used in this project)
 
 ## Assignment
 
